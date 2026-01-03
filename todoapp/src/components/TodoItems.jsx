@@ -1,8 +1,9 @@
 import style from "./todoitem.module.css";
 
-export default function TodoItems({ item }) {
-  function handleDelete( item ) {
+export default function TodoItems({ item, todos, setTodos }) {
+  function handleDelete(item) {
     console.log("delete button clicked  ", item);
+    setTodos(todos.filter((todo) => todo != item));
   }
   return (
     <div className={style.item}>
