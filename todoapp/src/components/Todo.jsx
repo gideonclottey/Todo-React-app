@@ -1,29 +1,14 @@
 import { useState } from "react";
 import TodoItems from "./TodoItems";
+import Form from "./Form";
+import TodoList from "./TodoList";
 
 export default function Todo() {
-  const [todo, setTodo] = useState("");
-  const [todos, setTodos] = useState([]);
-
-  function handleSubmit(e) {
-    e.preventDefault();
-    setTodos([...todos, todo]);
-    setTodo("");
-  }
+      const [todos, setTodos] = useState([]);
   return (
     <div>
-      <form onSubmit={handleSubmit}>
-        <input
-          onChange={(e) => setTodo(e.target.value)}
-          value={todo}
-          type="text"
-        />
-        <button type="submit">Add</button>
-      </form>
-
-      {todos.map((item) => (
-        <TodoItems key={item} item={item} />
-      ))}
+      <Form todos={todos} setTodos={setTodos}/>
+      <TodoList todos={todos} />
     </div>
   );
 }
